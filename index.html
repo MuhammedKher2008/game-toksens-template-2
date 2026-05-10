@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AH1 Services - Home</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+:root {
+  --bg: #080810;
+  --surface: #0f0f1a;
+  --card: #141420;
+  --border: #1e1e30;
+  --border-hover: #7c5cfc;
+  --accent: #7c5cfc;
+  --accent2: #fc5c7d;
+  --success: #22c55e;
+  --gold: #eab308;
+  --text: #f1f1f5;
+  --text-sub: #6b6b8a;
+  --text-muted: #3d3d55;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 20px;
+  --transition: all 0.2s ease;
+}
+body { background-color: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; line-height: 1.7; overflow-x: hidden; margin-top: 64px; }
+html { scroll-behavior: smooth; }
+h1, h2, h3, h4, h5, h6 { font-weight: 800; letter-spacing: -0.02em; }
+a { text-decoration: none; color: inherit; }
+.text-sub { color: var(--text-sub) !important; }
+.text-muted { color: var(--text-muted) !important; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+.navbar-custom { height: 64px; background: rgba(8,8,16,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+.nav-logo { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; font-weight: bold; color: white; }
+.nav-link-custom { font-size: 15px; color: var(--text-sub) !important; position: relative; transition: var(--transition); padding: 8px 16px; font-weight: 500; }
+.nav-link-custom:hover { color: white !important; }
+.nav-link-custom.active { color: white !important; }
+.nav-link-custom.active::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; background: var(--accent); border-radius: 50%; }
+
+.lang-btn { background: transparent; border: 1px solid transparent; color: var(--text-sub); padding: 4px 12px; font-size: 13px; border-radius: 100px; transition: var(--transition); font-weight: 600; cursor: pointer; margin: 0 2px; }
+.lang-btn.active { background: #1e1e30; color: white; border-color: var(--border); }
+
+.card-base { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); transition: var(--transition); position: relative; overflow: hidden; }
+.card-base:hover { border-color: var(--border-hover); background: #18182a; }
+.btn-primary { background: var(--accent); color: #fff; border: none; border-radius: var(--radius-sm); padding: 10px 24px; font-weight: 600; transition: var(--transition); display: inline-flex; align-items: center; justify-content: center; }
+.btn-primary:hover { background: #6a4de8; transform: translateY(-1px); color: #fff; }
+.btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 24px; font-weight: 600; transition: var(--transition); display: inline-flex; align-items: center; justify-content: center; }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+.bg-surface { background: var(--surface); }
+.border-custom { border-color: var(--border) !important; }
+
+footer { background: var(--surface); border-top: 1px solid var(--border); padding: 60px 0 24px 0; }
+.hover-white { transition: var(--transition); }
+.hover-white:hover { color: white !important; }
+
+.cat-icon-box { width: 48px; height: 48px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+.hover-border-left:hover { border-left: 3px solid var(--accent) !important; }
+
+.search-input { background: var(--card); border: 1px solid var(--border); color: var(--text); border-radius: var(--radius); padding: 12px 20px 12px 45px; transition: var(--transition); width: 100%; max-width: 640px; }
+.search-input:focus { outline: none; border-color: var(--accent); }
+.search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-sub); }
+
+.pill-tag { background: var(--card); border: 1px solid var(--border); border-radius: 100px; padding: 4px 12px; font-size: 13px; color: var(--text-sub); cursor: pointer; transition: var(--transition); }
+.pill-tag:hover, .pill-tag.active { background: var(--accent); border-color: var(--accent); color: white; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-custom fixed-top navbar-expand-lg px-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 text-white fw-bold" href="index.html">
+        <div class="nav-logo">A</div>
+        AH1 Services
+      </a>
+      <button class="navbar-toggler border-0 shadow-none text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <i class="bi bi-list fs-3"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link-custom d-block active" href="index.html" data-i18n="nav_home">Home</a></li>
+          <li class="nav-item"><a class="nav-link-custom d-block " href="category.html" data-i18n="nav_categories">Categories</a></li>
+          <li class="nav-item"><a class="nav-link-custom d-block " href="about.html" data-i18n="nav_about">About</a></li>
+          <li class="nav-item"><a class="nav-link-custom d-block " href="contact.html" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+          <div class="d-flex bg-surface rounded-pill p-1 border border-custom">
+            <button class="lang-btn" id="btn-en" onclick="switchLang('en')">🇺🇸 EN</button>
+            <button class="lang-btn" id="btn-ar" onclick="switchLang('ar')">🇸🇦 AR</button>
+          </div>
+          <a href="login.html" class="btn btn-outline btn-sm" data-i18n="nav_login" style="padding: 6px 16px;">Login</a>
+          <a href="login.html?tab=register" class="btn btn-primary btn-sm" data-i18n="nav_register" style="padding: 6px 16px;">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="min-vh-100 d-flex align-items-center position-relative" style="padding-top: 64px;">
+  <div class="container py-5 py-lg-0">
+    <div class="row align-items-center">
+      <div class="col-lg-7 text-center text-lg-start z-1">
+        <div class="d-inline-flex align-items-center border border-custom rounded-pill px-3 py-1 mb-4" style="border-color: var(--accent) !important; font-size: 13px; background: rgba(124, 92, 252, 0.05);">
+          <span class="me-2">⚡</span> Trusted by 5,000+ customers
+        </div>
+        <h1 class="display-4 fw-bolder mb-2 text-white" data-i18n="hero_title">Top Up Games & Digital Services</h1>
+        <h1 class="display-4 fw-bolder mb-4" style="background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;" data-i18n="hero_title2">Fast. Cheap. Trusted.</h1>
+        <p class="lead mb-4 text-sub" data-i18n="hero_sub" style="max-width: 500px; margin: 0 auto; margin-left: 0;">The Arab world's #1 platform for game credits, digital cards, and online services.</p>
+        
+        <div class="d-inline-flex flex-wrap justify-content-center justify-content-lg-start align-items-center gap-3 mb-5">
+            <div class="d-inline-flex align-items-center border border-success rounded-pill px-3 py-2" style="font-size: 13px; background: rgba(34, 197, 94, 0.1);">
+                <div class="rounded-circle bg-success me-2" style="width: 8px; height: 8px;"></div>
+                <span class="text-white" data-i18n="hero_badge">🕐 Support available daily 10 AM – 11 PM</span>
+            </div>
+            <div class="d-flex align-items-center gap-2 font-monospace text-warning fw-bold fs-5">
+                📞 0934261424
+            </div>
+        </div>
+        
+        <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+          <a href="category.html" class="btn btn-primary btn-lg px-4" data-i18n="hero_cta1">Browse Services</a>
+          <a href="contact.html" class="btn btn-outline btn-lg px-4" data-i18n="hero_cta2">Contact Us</a>
+        </div>
+      </div>
+      <div class="col-lg-5 d-none d-lg-block position-relative" style="height: 500px;">
+        <div class="card-base position-absolute p-4" style="width: 280px; right: 40px; top: 40px; transform: rotate(5deg); border-left: 4px solid var(--accent); z-index: 1;">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="fs-1">🎮</div>
+            <div>
+              <div class="fw-bold text-white fs-5">PUBG Mobile UC</div>
+              <div class="text-muted">660 UC</div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mt-4">
+            <div class="badge bg-surface border border-custom text-white py-2 px-3">Instant</div>
+            <div class="text-warning mono fw-bold fs-5">$10.00</div>
+          </div>
+        </div>
+
+        <div class="card-base position-absolute p-4" style="width: 280px; right: 90px; top: 160px; transform: rotate(-3deg); border-left: 4px solid var(--accent2); z-index: 2; box-shadow: 0 20px 40px rgba(0,0,0,0.6);">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="fs-1">🔥</div>
+            <div>
+              <div class="fw-bold text-white fs-5">Free Fire Gems</div>
+              <div class="text-muted">1060 💎</div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mt-4">
+            <div class="badge bg-surface border border-custom text-white py-2 px-3">Instant</div>
+            <div class="text-warning mono fw-bold fs-5">$15.00</div>
+          </div>
+        </div>
+
+        <div class="card-base position-absolute p-4" style="width: 280px; right: 0px; top: 280px; transform: rotate(8deg); border-left: 4px solid #e50914; z-index: 3; box-shadow: 0 20px 40px rgba(0,0,0,0.6);">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="fs-1">🎬</div>
+            <div>
+              <div class="fw-bold text-white fs-5">Netflix Premium</div>
+              <div class="text-muted">1 Month 4K</div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mt-4">
+            <div class="badge bg-surface border border-custom text-white py-2 px-3">Email</div>
+            <div class="text-warning mono fw-bold fs-5">$10.00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-surface py-4 border-top border-bottom border-custom">
+  <div class="container text-center">
+    <div class="mb-3 text-sub fw-bold" data-i18n="search_label">What are you looking for?</div>
+    <div class="position-relative mx-auto mb-3" style="max-width: 640px;">
+      <i class="bi bi-search search-icon"></i>
+      <input type="text" class="search-input" data-i18n-placeholder="search_placeholder" placeholder="Search services...">
+    </div>
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+      <div class="pill-tag" onclick="document.querySelector('.search-input').value='PUBG';">🎮 PUBG</div>
+      <div class="pill-tag" onclick="document.querySelector('.search-input').value='Free Fire';">🔥 Free Fire</div>
+      <div class="pill-tag" onclick="document.querySelector('.search-input').value='FC Mobile';">⚽ FC Mobile</div>
+      <div class="pill-tag" onclick="document.querySelector('.search-input').value='Netflix';">🎬 Netflix</div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <h3 class="mb-0 text-white" data-i18n="cat_label">Categories</h3>
+      <a href="category.html" class="text-accent fw-bold hover-white text-decoration-none" style="color: var(--accent)" data-i18n="view_all">View all →</a>
+    </div>
+    
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6 col-12">
+        <a href="category.html?cat=games" class="card-base p-3 d-flex flex-row align-items-center text-decoration-none hover-border-left">
+          <div class="cat-icon-box me-3" style="background: #1e1040;">🎮</div>
+          <div class="flex-grow-1">
+            <div class="fw-bold text-white fs-6" data-i18n="cat1">Games</div>
+            <div class="small text-muted">24 services</div>
+          </div>
+          <i class="bi bi-arrow-right text-sub"></i>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6 col-12">
+        <a href="category.html?cat=apps" class="card-base p-3 d-flex flex-row align-items-center text-decoration-none hover-border-left">
+          <div class="cat-icon-box me-3" style="background: #0f1e30;">📱</div>
+          <div class="flex-grow-1">
+            <div class="fw-bold text-white fs-6" data-i18n="cat2">Applications</div>
+            <div class="small text-muted">15 services</div>
+          </div>
+          <i class="bi bi-arrow-right text-sub"></i>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6 col-12">
+        <a href="category.html?cat=cards" class="card-base p-3 d-flex flex-row align-items-center text-decoration-none hover-border-left">
+          <div class="cat-icon-box me-3" style="background: #1e0f20;">💳</div>
+          <div class="flex-grow-1">
+            <div class="fw-bold text-white fs-6" data-i18n="cat3">Digital Cards</div>
+            <div class="small text-muted">32 services</div>
+          </div>
+          <i class="bi bi-arrow-right text-sub"></i>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6 col-12">
+        <a href="category.html?cat=balance" class="card-base p-3 d-flex flex-row align-items-center text-decoration-none hover-border-left">
+          <div class="cat-icon-box me-3" style="background: #1a1a0a;">💰</div>
+          <div class="flex-grow-1">
+            <div class="fw-bold text-white fs-6" data-i18n="cat4">Balance & Currencies</div>
+            <div class="small text-muted">8 services</div>
+          </div>
+          <i class="bi bi-arrow-right text-sub"></i>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6 col-12">
+        <a href="category.html?cat=social" class="card-base p-3 d-flex flex-row align-items-center text-decoration-none hover-border-left">
+          <div class="cat-icon-box me-3" style="background: #1a0f1e;">🚀</div>
+          <div class="flex-grow-1">
+            <div class="fw-bold text-white fs-6" data-i18n="cat5">Social Boost</div>
+            <div class="small text-muted">45 services</div>
+          </div>
+          <i class="bi bi-arrow-right text-sub"></i>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6 col-12">
+        <a href="category.html?cat=internet" class="card-base p-3 d-flex flex-row align-items-center text-decoration-none hover-border-left">
+          <div class="cat-icon-box me-3" style="background: #0a1a1a;">🌐</div>
+          <div class="flex-grow-1">
+            <div class="fw-bold text-white fs-6" data-i18n="cat6">Internet S7</div>
+            <div class="small text-muted">12 services</div>
+          </div>
+          <i class="bi bi-arrow-right text-sub"></i>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6 col-12">
+        <a href="category.html?cat=verification" class="card-base p-3 d-flex flex-row align-items-center text-decoration-none hover-border-left">
+          <div class="cat-icon-box me-3" style="background: #1e1a0a;">✅</div>
+          <div class="flex-grow-1">
+            <div class="fw-bold text-white fs-6" data-i18n="cat7">Account Verification</div>
+            <div class="small text-muted">9 services</div>
+          </div>
+          <i class="bi bi-arrow-right text-sub"></i>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6 col-12">
+        <a href="category.html?cat=numbers" class="card-base p-3 d-flex flex-row align-items-center text-decoration-none hover-border-left">
+          <div class="cat-icon-box me-3" style="background: #0f1e1a;">📱</div>
+          <div class="flex-grow-1">
+            <div class="fw-bold text-white fs-6" data-i18n="cat8">Phone Numbers</div>
+            <div class="small text-muted">50+ countries</div>
+          </div>
+          <i class="bi bi-arrow-right text-sub"></i>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6 col-12">
+        <a href="category.html?cat=design" class="card-base p-3 d-flex flex-row align-items-center text-decoration-none hover-border-left">
+          <div class="cat-icon-box me-3" style="background: #1a0f0f;">💻</div>
+          <div class="flex-grow-1">
+            <div class="fw-bold text-white fs-6" data-i18n="cat9">Programming & Design</div>
+            <div class="small text-muted">Custom works</div>
+          </div>
+          <i class="bi bi-arrow-right text-sub"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <h3 class="mb-0 text-white" data-i18n="featured_label">Popular Services</h3>
+      <a href="category.html" class="text-accent fw-bold hover-white text-decoration-none" style="color: var(--accent)" data-i18n="see_all">See all →</a>
+    </div>
+    
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-4 col-6">
+        <a href="product.html?id=pubg" class="card-base d-block text-decoration-none h-100 d-flex flex-column">
+          <div style="height: 4px; width: 100%; background: linear-gradient(90deg, #7c5cfc, #a894fc);"></div>
+          <div class="p-3 flex-grow-1">
+            <div class="fs-2 mb-2">🎮</div>
+            <div class="fw-bold text-white mb-1">PUBG Mobile UC</div>
+            <div class="badge bg-surface border border-custom text-muted mb-3" data-i18n="cat1">Games</div>
+          </div>
+          <div class="p-3 border-top border-custom d-flex justify-content-between align-items-center mt-auto">
+            <div>
+              <span class="small text-muted" data-i18n="from_price">From $</span><span class="mono text-warning fw-bold">1.50</span>
+            </div>
+            <button class="btn btn-primary py-1 px-2" style="font-size: 13px;" data-i18n="order_btn">Order Now</button>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-3 col-md-4 col-6">
+        <a href="product.html?id=freefire" class="card-base d-block text-decoration-none h-100 d-flex flex-column">
+          <div style="height: 4px; width: 100%; background: linear-gradient(90deg, #fc5c7d, #ff94ab);"></div>
+          <div class="p-3 flex-grow-1">
+            <div class="fs-2 mb-2">🔥</div>
+            <div class="fw-bold text-white mb-1">Free Fire Gems</div>
+            <div class="badge bg-surface border border-custom text-muted mb-3" data-i18n="cat1">Games</div>
+          </div>
+          <div class="p-3 border-top border-custom d-flex justify-content-between align-items-center mt-auto">
+            <div>
+              <span class="small text-muted" data-i18n="from_price">From $</span><span class="mono text-warning fw-bold">2.00</span>
+            </div>
+            <button class="btn btn-primary py-1 px-2" style="font-size: 13px;" data-i18n="order_btn">Order Now</button>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-3 col-md-4 col-6">
+        <a href="product.html?id=netflix" class="card-base d-block text-decoration-none h-100 d-flex flex-column">
+          <div style="height: 4px; width: 100%; background: linear-gradient(90deg, #e50914, #ff5c63);"></div>
+          <div class="p-3 flex-grow-1">
+            <div class="fs-2 mb-2">🎬</div>
+            <div class="fw-bold text-white mb-1">Netflix Premium</div>
+            <div class="badge bg-surface border border-custom text-muted mb-3" data-i18n="cat3">Digital Cards</div>
+          </div>
+          <div class="p-3 border-top border-custom d-flex justify-content-between align-items-center mt-auto">
+            <div>
+              <span class="small text-muted" data-i18n="from_price">From $</span><span class="mono text-warning fw-bold">10.00</span>
+            </div>
+            <button class="btn btn-primary py-1 px-2" style="font-size: 13px;" data-i18n="order_btn">Order Now</button>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-3 col-md-4 col-6">
+        <a href="product.html?id=spotify" class="card-base d-block text-decoration-none h-100 d-flex flex-column">
+          <div style="height: 4px; width: 100%; background: linear-gradient(90deg, #1db954, #5ced8d);"></div>
+          <div class="p-3 flex-grow-1">
+            <div class="fs-2 mb-2">🎵</div>
+            <div class="fw-bold text-white mb-1">Spotify Premium</div>
+            <div class="badge bg-surface border border-custom text-muted mb-3" data-i18n="cat3">Digital Cards</div>
+          </div>
+          <div class="p-3 border-top border-custom d-flex justify-content-between align-items-center mt-auto">
+            <div>
+              <span class="small text-muted" data-i18n="from_price">From $</span><span class="mono text-warning fw-bold">6.00</span>
+            </div>
+            <button class="btn btn-primary py-1 px-2" style="font-size: 13px;" data-i18n="order_btn">Order Now</button>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-surface py-4 border-top border-bottom border-custom">
+  <div class="container">
+    <div class="row text-center g-4">
+      <div class="col-lg-3 col-6 border-end border-custom">
+        <div class="fs-3 mb-2">⚡</div>
+        <div class="fw-bold text-white" data-i18n="trust_1">Instant Delivery</div>
+        <div class="small text-muted">Automated system</div>
+      </div>
+      <div class="col-lg-3 col-6 border-end border-custom border-end-lg-custom border-end-0 border-end-md">
+        <div class="fs-3 mb-2">🔒</div>
+        <div class="fw-bold text-white" data-i18n="trust_2">100% Secure</div>
+        <div class="small text-muted">Safe payments</div>
+      </div>
+      <div class="col-lg-3 col-6 border-end border-custom">
+        <div class="fs-3 mb-2">💰</div>
+        <div class="fw-bold text-white" data-i18n="trust_3">Best Prices</div>
+        <div class="small text-muted">Guaranteed value</div>
+      </div>
+      <div class="col-lg-3 col-6">
+        <div class="fs-3 mb-2">🕐</div>
+        <div class="fw-bold text-white" data-i18n="trust_4">24/7 Support</div>
+        <div class="small text-muted">Always here for you</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <a class="d-flex align-items-center gap-2 text-white fw-bold mb-3 fs-5" href="index.html">
+            <div class="nav-logo">A</div>
+            AH1 Services
+          </a>
+          <p class="text-sub mb-3" data-i18n="footer_tagline">Fast, secure, and affordable digital services for everyone.</p>
+          <div class="mono text-warning fw-bold fs-5">📞 0934261424</div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h5 class="text-white mb-3" style="font-size: 16px;">Quick Links</h5>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="index.html" class="text-sub hover-white" data-i18n="nav_home">Home</a></li>
+            <li><a href="category.html" class="text-sub hover-white" data-i18n="nav_categories">Categories</a></li>
+            <li><a href="about.html" class="text-sub hover-white" data-i18n="nav_about">About</a></li>
+            <li><a href="contact.html" class="text-sub hover-white" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5 class="text-white mb-3" style="font-size: 16px;">Services</h5>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="category.html?cat=games" class="text-sub hover-white" data-i18n="cat1">Games</a></li>
+            <li><a href="category.html?cat=cards" class="text-sub hover-white" data-i18n="cat3">Digital Cards</a></li>
+            <li><a href="category.html?cat=social" class="text-sub hover-white" data-i18n="cat5">Social Boost</a></li>
+            <li><a href="category.html?cat=design" class="text-sub hover-white" data-i18n="cat9">Programming & Design</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5 class="text-white mb-3" style="font-size: 16px;">Connect</h5>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="#" class="text-sub hover-white"><i class="bi bi-instagram me-2"></i>@ah1services</a></li>
+            <li><a href="#" class="text-sub hover-white"><i class="bi bi-telegram me-2"></i>@ah1services</a></li>
+            <li><a href="#" class="text-sub hover-white"><i class="bi bi-whatsapp me-2"></i>+963 934261424</a></li>
+            <li><a href="#" class="text-sub hover-white"><i class="bi bi-whatsapp me-2"></i>+963 934261424</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-top border-custom mt-5 pt-4 text-center text-muted small" data-i18n="footer_copy">
+        © 2026 AH1 Services. Designed by ahminix.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+const translations = {
+  en: {
+    nav_home: "Home", nav_categories: "Categories", nav_about: "About", nav_contact: "Contact",
+    nav_login: "Login", nav_register: "Sign Up",
+    hero_title: "Top Up Games & Digital Services", hero_title2: "Fast. Cheap. Trusted.",
+    hero_sub: "The Arab world's #1 platform for game credits, digital cards, and online services.",
+    hero_badge: "🕐 Support available daily 10 AM – 11 PM",
+    hero_cta1: "Browse Services", hero_cta2: "Contact Us",
+    search_placeholder: "Search services...",
+    cat_label: "Categories", featured_label: "Popular Services",
+    order_btn: "Order Now", from_price: "From $",
+    about_title: "About AH1", about_sub: "Your trusted digital services partner",
+    stat1: "5,000+ Clients", stat2: "100+ Services", stat3: "24/7 Support", stat4: "3+ Years",
+    contact_title: "Get in Touch", contact_sub: "We respond fast — usually within minutes.",
+    login_title: "Welcome back", login_sub: "Login to your AH1 account",
+    reg_title: "Create account", reg_sub: "Join AH1 Services today",
+    footer_tagline: "Fast, secure, and affordable digital services for everyone.",
+    footer_copy: "© 2026 AH1 Services. Designed by ahminix.",
+    cat1: "Games", cat2: "Applications", cat3: "Digital Cards", cat4: "Balance & Currencies",
+    cat5: "Social Boost", cat6: "Internet S7", cat7: "Account Verification",
+    cat8: "Phone Numbers", cat9: "Programming & Design",
+    search_label: "What are you looking for?",
+    view_all: "View all →",
+    see_all: "See all →",
+    trust_1: "Instant Delivery", trust_2: "100% Secure", trust_3: "Best Prices", trust_4: "24/7 Support",
+    email_label: "Email Address", pass_label: "Password", name_label: "Full Name", conf_pass_label: "Confirm Password",
+    rem_me: "Remember me", forgot_pass: "Forgot password?",
+    or_text: "OR", cont_google: "Continue with Google", new_here: "New here? Sign up →", already_acc: "Already have an account? Login →",
+    terms_text: "By signing up you agree to our Terms of Service.",
+    send_msg: "Send a message", subject_label: "Subject", msg_label: "Message", send_btn: "Send Message",
+    faq_title: "FAQ",
+    faq_1_q: "How fast is delivery?", faq_1_a: "Usually within minutes. Some services up to 24 hours.",
+    faq_2_q: "What payment methods?", faq_2_a: "WhatsApp us for available methods in your country.",
+    faq_3_q: "Is my information safe?", faq_3_a: "Yes, we never store sensitive data.",
+    faq_4_q: "Can I get a refund?", faq_4_a: "Contact support within 24 hours if there's an issue.",
+    faq_5_q: "How do I track my order?", faq_5_a: "Contact us on WhatsApp with your order details."
+  },
+  ar: {
+    nav_home: "الرئيسية", nav_categories: "الأقسام", nav_about: "من نحن", nav_contact: "تواصل",
+    nav_login: "دخول", nav_register: "تسجيل",
+    hero_title: "شحن الألعاب والخدمات الرقمية", hero_title2: "سريع. رخيص. موثوق.",
+    hero_sub: "المنصة الأولى في العالم العربي لشحن الألعاب والبطاقات الرقمية والخدمات الإلكترونية.",
+    hero_badge: "🕐 الدعم متاح يومياً 10 صباحاً – 11 مساءً",
+    hero_cta1: "تصفح الخدمات", hero_cta2: "تواصل معنا",
+    search_placeholder: "ابحث عن خدمة...",
+    cat_label: "الأقسام", featured_label: "الخدمات الشائعة",
+    order_btn: "اطلب الآن", from_price: "من $",
+    about_title: "من نحن", about_sub: "شريكك الموثوق للخدمات الرقمية",
+    stat1: "٥٠٠٠+ عميل", stat2: "١٠٠+ خدمة", stat3: "٢٤/٧ دعم", stat4: "٣+ سنوات",
+    contact_title: "تواصل معنا", contact_sub: "نرد بسرعة — عادةً خلال دقائق.",
+    login_title: "أهلاً بعودتك", login_sub: "سجل دخولك إلى حساب AH1",
+    reg_title: "إنشاء حساب", reg_sub: "انضم إلى AH1 اليوم",
+    footer_tagline: "خدمات رقمية سريعة وآمنة بأفضل الأسعار.",
+    footer_copy: "© 2026 AH1 Services. تصميم ahminix.",
+    cat1: "الألعاب", cat2: "التطبيقات", cat3: "البطاقات الإلكترونية",
+    cat4: "الرصيد والعملات", cat5: "الرشق", cat6: "مزودات الإنترنت",
+    cat7: "توثيق الحسابات", cat8: "الأرقام", cat9: "البرمجة والتصميم",
+    search_label: "عن ماذا تبحث؟",
+    view_all: "عرض الكل ←",
+    see_all: "رؤية الكل ←",
+    trust_1: "تسليم فوري", trust_2: "آمن 100%", trust_3: "أفضل الأسعار", trust_4: "دعم 24/7",
+    email_label: "البريد الإلكتروني", pass_label: "كلمة المرور", name_label: "الالاسم الكامل", conf_pass_label: "تأكيد كلمة المرور",
+    rem_me: "تذكرني", forgot_pass: "نسيت كلمة المرور؟",
+    or_text: "أو", cont_google: "المتابعة باستخدام جوجل", new_here: "مستخدم جديد؟ سجل هنا ←", already_acc: "لديك حساب؟ سجل دخولك ←",
+    terms_text: "بتسجيلك أنت توافق على شروط الخدمة الخاصة بنا.",
+    send_msg: "إرسال رسالة", subject_label: "الموضوع", msg_label: "الرسالة", send_btn: "إرسال الرسالة",
+    faq_title: "الأسئلة الشائعة",
+    faq_1_q: "كم سرعة التسليم؟", faq_1_a: "عادة خلال دقائق. بعض الخدمات قد تستغرق حتى 24 ساعة.",
+    faq_2_q: "ما هي طرق الدفع؟", faq_2_a: "تواصل معنا عبر واتساب لمعرفة الطرق المتاحة في بلدك.",
+    faq_3_q: "هل بياناتي آمنة؟", faq_3_a: "نعم، لا نقوم بتخزين أي بيانات حساسة.",
+    faq_4_q: "هل يمكنني استرجاع أموالي؟", faq_4_a: "تواصل مع الدعم خلال 24 ساعة إذا واجهتك مشكلة.",
+    faq_5_q: "كيف أتتبع طلبي؟", faq_5_a: "تواصل معنا على واتساب مع تفاصيل طلبك."
+  }
+};
+let currentLang = "en";
+function switchLang(lang) {
+  currentLang = lang;
+  document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+  document.documentElement.setAttribute("lang", lang);
+  document.body.style.fontFamily = lang === "ar" ? "'Cairo', sans-serif" : "'Plus Jakarta Sans', sans-serif";
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (translations[lang][key]) {
+      if(el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = translations[lang][key];
+      else el.textContent = translations[lang][key];
+    }
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    if (translations[lang][key]) el.setAttribute("placeholder", translations[lang][key]);
+  });
+  document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("btn-" + lang).classList.add("active");
+  localStorage.setItem("lang", lang);
+  
+  if(typeof window.onLangChange === 'function') window.onLangChange(lang);
+}
+document.addEventListener("DOMContentLoaded", () => {
+  const saved = localStorage.getItem("lang") || "en";
+  switchLang(saved);
+});
+  </script>
+</body>
+</html>
